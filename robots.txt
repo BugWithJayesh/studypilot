@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://studypilot.embarko.app/sitemap.xml
+Sitemap: https://studypilot-app.embarko.app/sitemap.xml
