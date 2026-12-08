@@ -28,6 +28,14 @@ for (const name of (await fs.readdir(path.join(ROOT, "js"))).sort()) {
   if (name.endsWith(".js")) await add(path.join("js", name));
 }
 
+// Google Search Console verification files (google<id>.html in the root) plus
+// robots.txt/sitemap.xml, so search verification survives every redeploy.
+for (const name of (await fs.readdir(ROOT)).sort()) {
+  if (/^google[0-9a-z]+\.html$/i.test(name) || name === "robots.txt" || name === "sitemap.xml") {
+    await add(name);
+  }
+}
+
 // Keeps redeploys pointed at the same app even if it is renamed later.
 try {
   await fs.access(path.join(ROOT, "embarko.json"));
